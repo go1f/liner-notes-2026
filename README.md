@@ -38,6 +38,16 @@ python render.py --sans-font /path/to/latin.ttf --cjk-font /path/to/chinese.ttf
 
 替代字体会改变字面大小和换行，应重新目视检查。示例预览是在 macOS 上使用 SF Pro / PingFang SC 生成的。
 
+## 新玩法：多图合成 Live Photo
+
+在 macOS 上，生成 PNG 后运行：
+
+```bash
+python3 scripts/export_live_photo.py --cover 7
+```
+
+八张图片干净切换，第七张「张惠雅 Regen C.」作为静态封面；默认 3 秒。导出配对 JPG/MOV，并用 Apple PhotoKit 验证。需要 Apple Command Line Tools，首次运行自动编译本地 Swift 导出器。[导入到 iPhone 与自定义参数](docs/LIVE_PHOTO.md)。
+
 ## 换成自己的回顾
 
 1. 按[数据准备清单](docs/DATA.md)收集年度和各月 Replay，注明截止日期。资料库入库时间只作为收藏线索。
