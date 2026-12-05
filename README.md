@@ -43,10 +43,10 @@ python render.py --sans-font /path/to/latin.ttf --cjk-font /path/to/chinese.ttf
 在 macOS 上，生成 PNG 后运行：
 
 ```bash
-python3 scripts/export_live_photo.py --cover 7
+python3 scripts/export_live_photo.py --cover 7 --transition fade
 ```
 
-八张图片干净切换，第七张「张惠雅 Regen C.」作为静态封面；默认 3 秒。导出配对 JPG/MOV，并用 Apple PhotoKit 验证。需要 Apple Command Line Tools，首次运行自动编译本地 Swift 导出器。[导入到 iPhone 与自定义参数](docs/LIVE_PHOTO.md)。
+八张图片按 1→8 顺序淡入淡出，第七张「张惠雅 Regen C.」作为静态封面；默认 3 秒。导出配对 JPG/MOV，并用 Apple PhotoKit 验证。需要 Apple Command Line Tools，首次运行自动编译本地 Swift 导出器。[导入到 iPhone 与自定义参数](docs/LIVE_PHOTO.md)。
 
 ## 换成自己的回顾
 

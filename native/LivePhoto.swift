@@ -22,6 +22,7 @@ struct Options {
     var duration = 3.0
     var cover = 1
     var width = 1080
+    var transition = "cut"
     var verify = true
     init() throws {
         var args = Array(CommandLine.arguments.dropFirst())
@@ -36,9 +37,10 @@ struct Options {
             case "--duration": duration = Double(try value()) ?? 0
             case "--cover": cover = Int(try value()) ?? 0
             case "--width": width = Int(try value()) ?? 0
+            case "--transition": transition = try value()
             case "--skip-photokit-check": verify = false
             case "--help", "-h":
-                print("Usage: live-photo [--output DIR] [--duration 3] [--cover 1] [--width 1080] IMAGE ...\nImage order follows command-line order; cover is 1-based. Outputs JPEG + MOV + validation.json. Existing output files are never overwritten.")
+                print("Usage: live-photo [--output DIR] [--duration 3] [--cover 1] [--width 1080] [--transition cut|fade] IMAGE ...\nImage order follows command-line order; cover is 1-based. Outputs JPEG + MOV + validation.json. Existing output files are never overwritten.")
                 exit(0)
             default:
                 if arg.hasPrefix("--") { throw ExportError("Unknown option \(arg)") }
@@ -49,6 +51,7 @@ struct Options {
         try require(duration.isFinite && duration >= 2 && duration <= 6, "Duration must be 2–6 seconds; 3 is recommended")
         try require(cover >= 1 && cover <= files.count, "Cover is a 1-based image index")
         try require(width >= 320 && width <= 2160 && width % 2 == 0, "Width must be even, 320–2160")
+        try require(["cut", "fade"].contains(transition), "Transition must be cut or fade")
         for file in files { try require(FileManager.default.fileExists(atPath: file.path), "Missing image: \(file.lastPathComponent)") }
     }
 }
@@ -91,6 +94,18 @@ func imageFromFrame(_ buffer: CVPixelBuffer) throws -> CGImage {
         let image = context.makeImage() else { throw ExportError("Cannot create cover image") }
     return image
 }
+func blendFrame(_ previous: CGImage, _ current: CGImage, alpha: Double, width: Int, height: Int) throws -> CVPixelBuffer {
+    let buffer = try makeFrame(previous, width: width, height: height)
+    CVPixelBufferLockBaseAddress(buffer, [])
+    defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
+    guard let context = CGContext(data: CVPixelBufferGetBaseAddress(buffer), width: width, height: height,
+        bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
+        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue)
+    else { throw ExportError("Cannot create transition frame") }
+    context.setAlpha(alpha)
+    context.draw(current, in: CGRect(x: 0, y: 0, width: width, height: height))
+    return buffer
+}
 func writeJPEG(_ image: CGImage, to url: URL, identifier: String) throws {
     guard let destination = CGImageDestinationCreateWithURL(url as CFURL, UTType.jpeg.identifier as CFString, 1, nil)
     else { throw ExportError("Cannot create JPEG") }
@@ -110,7 +125,7 @@ func contentIdentifier(_ identifier: String) -> AVMetadataItem {
     return item
 }
 func writeMovie(frames: [CVPixelBuffer], to url: URL, identifier: String, width: Int, height: Int,
-                frameCount: Int, fps: Int32, stillFrame: Int, cover: Int) throws -> [Int] {
+                frameCount: Int, fps: Int32, stillFrame: Int, transition: String) throws -> [Int] {
     let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
     writer.metadata = [contentIdentifier(identifier)]
     let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
@@ -149,16 +164,26 @@ func writeMovie(frames: [CVPixelBuffer], to url: URL, identifier: String, width:
     try require(metadata.append(group), "Cannot append still-image-time")
     metadataInput.markAsFinished()
     var indices: [Int] = []
-    // Center the chosen cover in the timeline. Images retain cyclic input order.
+    let renderedImages = try frames.map { try imageFromFrame($0) }
+    let fadeFrames = min(3, max(1, frameCount / frames.count / 3))
+    // Cover selection controls only the still marker, never playback order.
     for f in 0..<frameCount {
-        let position = Double(f-stillFrame)*Double(frames.count)/Double(frameCount) + 0.5
-        let index = ((Int(floor(position)) + cover) % frames.count + frames.count) % frames.count
+        let index = min(frames.count-1, f * frames.count / frameCount)
+        let start = Int(ceil(Double(index * frameCount) / Double(frames.count)))
+        let offset = f-start
+        let pixel: CVPixelBuffer
+        if transition == "fade" && index > 0 && offset < fadeFrames {
+            pixel = try blendFrame(renderedImages[index-1], renderedImages[index],
+                alpha: Double(offset+1)/Double(fadeFrames+1), width: width, height: height)
+        } else {
+            pixel = frames[index]
+        }
         let deadline = Date().addingTimeInterval(30)
         while !input.isReadyForMoreMediaData {
             try require(writer.status == .writing && Date() < deadline, "Encoder stalled: \(String(describing: writer.error))")
             Thread.sleep(forTimeInterval: 0.002)
         }
-        try require(pixels.append(frames[index], withPresentationTime: CMTime(value: Int64(f), timescale: fps)),
+        try require(pixels.append(pixel, withPresentationTime: CMTime(value: Int64(f), timescale: fps)),
                     "Frame \(f) failed: \(String(describing: writer.error))")
         indices.append(index)
     }
@@ -231,14 +256,18 @@ do {
     let identifier = UUID().uuidString
     let fps: Int32 = 30
     let frameCount = Int((options.duration*Double(fps)).rounded())
-    let stillFrame = frameCount/2
+    let coverStart = Int(ceil(Double((options.cover-1) * frameCount) / Double(frames.count)))
+    let coverEnd = Int(ceil(Double(options.cover * frameCount) / Double(frames.count)))
+    let stillFrame = (coverStart+coverEnd)/2
     try writeJPEG(imageFromFrame(frames[options.cover-1]), to: jpeg, identifier: identifier)
     let indices = try writeMovie(frames: frames, to: movie, identifier: identifier,
-        width: options.width, height: height, frameCount: frameCount, fps: fps, stillFrame: stillFrame, cover: options.cover-1)
+        width: options.width, height: height, frameCount: frameCount, fps: fps, stillFrame: stillFrame, transition: options.transition)
     var report = try verifyPair(jpeg: jpeg, movie: movie, expectedID: identifier, usePhotoKit: options.verify)
     try require(indices[stillFrame] == options.cover-1, "Key photo differs from the marked movie frame")
+    try require(indices == indices.sorted() && Set(indices).count == frames.count, "Playback must follow input order and include every image")
     report["width"] = options.width; report["height"] = height; report["fps"] = fps
-    report["frame_count"] = frameCount; report["transition"] = "cut"
+    report["frame_count"] = frameCount; report["transition"] = options.transition
+    report["playback_order"] = "input_order"
     report["cover_image"] = options.files[options.cover-1].lastPathComponent
     report["input_images"] = options.files.map { $0.lastPathComponent }
     report["frame_image_indices_1_based"] = indices.map { $0+1 }
