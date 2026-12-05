@@ -1,0 +1,41 @@
+[
+  {
+    "poster": 1,
+    "cover_height_px": 540,
+    "cover_top_px": 1606,
+    "upper_gap_px": 207.0,
+    "lower_gap_px": 207
+  },
+  {
+    "poster": 2,
+    "cover_width_px": 220,
+    "upper_gap_px": 174.0,
+    "lower_gap_px": 174
+  },
+  {
+    "poster": 4,
+    "stat_centers_px": [
+      2410.0,
+      2409.5
+    ],
+    "target_center_px": 2410.0
+  },
+  {
+    "poster": 5,
+    "upper_gap_px": 128,
+    "lower_gap_px": 128
+  },
+  {
+    "poster": 6,
+    "upper_gap_px": 76,
+    "lower_gap_px": 77
+  },
+  {
+    "poster": 7,
+    "stat_centers_px": [
+      2409.5,
+      2409.5
+    ],
+    "target_center_px": 2410.0
+  }
+]

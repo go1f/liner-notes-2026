@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+assets/
+output/
+data/local/
+*.m4a
+*.mp3
+*.flac
+*.webm
+*.sqlite*
+*.db

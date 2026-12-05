@@ -1,0 +1,230 @@
+{
+  "year": 2026,
+  "as_of": "2026-12-05",
+  "annual_minutes": 51112,
+  "annual_artists": [
+    {
+      "name": "林家谦",
+      "rank": 1,
+      "minutes": 6285,
+      "cover": "artwork/catalog/album-1783453418.jpg"
+    },
+    {
+      "name": "方大同",
+      "rank": 2,
+      "minutes": 3191,
+      "cover": "artwork/catalog/album-537032231.jpg"
+    },
+    {
+      "name": "周国贤",
+      "rank": 3,
+      "minutes": 2603,
+      "cover": "artwork/catalog/album-201548723.jpg"
+    }
+  ],
+  "personal_ranking": {
+    "method": "用户确认的个人策展顺序；不是 Apple 年度分钟榜，不提供无法追溯的旧加权分值",
+    "artists": [
+      {
+        "name": "林家谦",
+        "cover": "artwork/catalog/album-1783453418.jpg"
+      },
+      {
+        "name": "方大同",
+        "cover": "artwork/catalog/album-272875165.jpg"
+      },
+      {
+        "name": "王力宏",
+        "cover": "artwork/catalog/album-1797076418.jpg"
+      },
+      {
+        "name": "张惠雅",
+        "cover": "artwork/catalog/album-1546972204.jpg"
+      },
+      {
+        "name": "周国贤",
+        "cover": "artwork/catalog/album-201548723.jpg"
+      }
+    ]
+  },
+  "monthly_artists": [
+    {
+      "period": "2026-01",
+      "total_minutes": 2860,
+      "top_five_minutes": 1378
+    },
+    {
+      "period": "2026-02",
+      "total_minutes": 5330,
+      "top_five_minutes": 3146
+    },
+    {
+      "period": "2026-03",
+      "total_minutes": 5199,
+      "top_five_minutes": 1939
+    },
+    {
+      "period": "2026-04",
+      "total_minutes": 4382,
+      "top_five_minutes": 1527
+    },
+    {
+      "period": "2026-05",
+      "total_minutes": 4073,
+      "top_five_minutes": 1462
+    },
+    {
+      "period": "2026-06",
+      "total_minutes": 2228,
+      "top_five_minutes": 833
+    },
+    {
+      "period": "2026-07",
+      "total_minutes": 4929,
+      "top_five_minutes": 2149
+    },
+    {
+      "period": "2026-08",
+      "total_minutes": 6810,
+      "top_five_minutes": 1560
+    },
+    {
+      "period": "2026-09",
+      "total_minutes": 4286,
+      "top_five_minutes": 906
+    },
+    {
+      "period": "2026-10",
+      "total_minutes": 6634,
+      "top_five_minutes": 1286
+    },
+    {
+      "period": "2026-11",
+      "total_minutes": 4377,
+      "top_five_minutes": 868
+    }
+  ],
+  "new_obsession": {
+    "name": "张震岳",
+    "covers": [
+      "artwork/catalog/album-661608562.jpg",
+      "artwork/catalog/album-164050980.jpg"
+    ],
+    "library_additions_since": "2026-08-01",
+    "library_additions": 16,
+    "chart_months": [
+      {
+        "period": "2026-09",
+        "rank": 9,
+        "minutes": 125
+      },
+      {
+        "period": "2026-10",
+        "rank": 9,
+        "minutes": 220
+      },
+      {
+        "period": "2026-11",
+        "rank": 7,
+        "minutes": 145
+      }
+    ],
+    "subtitle": "秋天突然多了一位常驻嘉宾"
+  },
+  "side_b": [
+    {
+      "name": "卢凯彤",
+      "album": "雀斑",
+      "description": "吉他与独立表达",
+      "cover": "artwork/albums/ellen-loo-freckles.jpg"
+    },
+    {
+      "name": "PER SE",
+      "album": "天空塌下前",
+      "description": "细腻叙事与奇幻想象",
+      "cover": "artwork/catalog/album-1384890213.jpg"
+    },
+    {
+      "name": "OKLOU",
+      "album": "Galore",
+      "description": "细语般的电子流行",
+      "cover": "artwork/albums/oklou-galore.jpg"
+    }
+  ],
+  "november_songs": [
+    {
+      "name": "古巨基",
+      "title_lines": [
+        "眼睛不能",
+        "没眼泪"
+      ],
+      "genre_note": "Canton POP",
+      "cover": "artwork/catalog/album-905172395.jpg",
+      "rank": 1,
+      "play_count": 27
+    },
+    {
+      "name": "JOJI & BENEE",
+      "title_lines": [
+        "Afterthought"
+      ],
+      "genre_note": "ALT POP",
+      "cover": "artwork/catalog/album-1724881021.jpg",
+      "rank": 2,
+      "play_count": 23
+    },
+    {
+      "name": "潘玮柏",
+      "title_lines": [
+        "Tell Me"
+      ],
+      "genre_note": "Mandarin POP",
+      "cover": "artwork/catalog/album-1443367431.jpg",
+      "rank": 3,
+      "play_count": 21
+    },
+    {
+      "name": "CAROLINE",
+      "title_lines": [
+        "So Hot You’re",
+        "Hurting My",
+        "Feelings"
+      ],
+      "genre_note": "ART POP",
+      "cover": "artwork/albums/caroline-polachek-pang.jpg",
+      "rank": 4,
+      "play_count": 19
+    }
+  ],
+  "spotlight": {
+    "name": "张惠雅",
+    "display_name": "张惠雅 Regen C.",
+    "official_annual_rank": 5,
+    "official_annual_minutes": 1806,
+    "personal_rank": 4,
+    "top_ten_months": 11,
+    "available_months": 11,
+    "november_rank": 2,
+    "covers": [
+      "artwork/catalog/album-1546972204.jpg",
+      "artwork/catalog/album-1557394143.jpg"
+    ]
+  },
+  "portrait": {
+    "title": "吟游诗人",
+    "english_title": "The Bard",
+    "lines": [
+      "港乐仍是母语",
+      "耳朵开始漫游"
+    ],
+    "genre_notes": "CANTONPOP / R&B / ART POP / ELECTRONIC",
+    "interpretation": "用户选择的策展文案，不是性格测量或完整流派统计"
+  },
+  "limitations": [
+    "截至 2026-12-05 的年度进行中版本；完整月榜只有 1—11 月",
+    "51,112 为 Replay 年度摘要；月度合计 51,108，相差 4 分钟，分别保留",
+    "月榜仅有公开榜单截面，不是完整逐次播放事件",
+    "入库日期不是首次聆听日期；累计播放次数不是年度播放次数",
+    "SIDE B 和 SOUND PORTRAIT 是用户选定的策展表达"
+  ]
+}

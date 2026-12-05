@@ -1,0 +1,23 @@
+{
+  "as_of": "2026-12-05",
+  "annual_reported_minutes": 51112,
+  "monthly_sum_minutes": 51108,
+  "annual_minus_monthly_minutes": 4,
+  "monthly_top_five_share_percent": [
+    48.2,
+    59.0,
+    37.3,
+    34.8,
+    35.9,
+    37.4,
+    43.6,
+    22.9,
+    21.1,
+    19.4,
+    19.8
+  ],
+  "new_obsession_chart_minutes": 490,
+  "spotlight_official_rank": 5,
+  "spotlight_personal_rank": 4,
+  "note": "Arithmetic checks do not authenticate user-supplied input; verify original Replay screenshots separately."
+}
